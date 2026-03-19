@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Library Borrowing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #29231c;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #523f2e;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 40px auto;
+      background: linear-gradient(180deg, #24201C, #1C1916);
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: #C19A6B;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      color: #B7A99A;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #D6C7B6;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #3A2E24;
+      background: #181512;
+      font-size: 14px;
+      color: #E8DCCB;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #8E7F72;
+    }
+
+    /* Date and Time Picker Alignment and Color */
+    input[type="date"],
+    input[type="time"] {
+      padding-right: 16px;
+      color-scheme: dark;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E8DCCB'%3E%3Cpath d='M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z'/%3E%3C/svg%3E");
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E8DCCB'%3E%3Cpath d='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'/%3E%3C/svg%3E");
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator:hover,
+    input[type="time"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .info {
+      background: #1F1C19;
+      border: 1px solid #3A2E24;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      color: #CFC2B3;
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn-submit {
+      background: #6F4E37;
+      color: #E8DCCB;
+    }
+
+    .btn-submit:hover {
+      background: #C19A6B;
+      color: #12100E;
+    }
+
+    .btn-reset {
+      background: #2A241E;
+      color: #B7A99A;
+    }
+
+    .btn-reset:hover {
+      background: #3A2E24;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    footer span { color: #C19A6B; }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 28px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Library Borrowing</h1>
+  <div class="sub-text">
+    Borrow or reserve books from the university library using a single request form.
+  </div>
+
+  <form method="POST" action="{{ url_for('submit_library_request') }}">
+
+    <div class="row">
+      <div class="form-group">
+        <label>Student ID</label>
+        <input type="text" name="student_id_alt" placeholder="Enter your student ID" required>
+      </div>
+
+      <div class="form-group">
+        <label>Request Type</label>
+        <select name="request_type" required>
+          <option value="">Select option</option>
+          <option>Borrow</option>
+          <option>Reserve</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Book Title</label>
+        <input type="text" name="book_title" placeholder="Enter book name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Department</label>
+        <select name="department" required>
+          <option value="">Select department</option>
+          <option>Engineering</option>
+          <option>Management</option>
+          <option>Pharmacy</option>
+          <option>Medicine</option>
+          <option>Agriculture</option>
+          <option>Law</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>From Date</label>
+        <input type="date" name="from_date" required>
+      </div>
+
+      <div class="form-group">
+        <label>To Date</label>
+        <input type="date" name="to_date" required>
+      </div>
+    </div>
+
+    <div class="form-group info">
+      Borrowed books must be returned on or before the due date. Reserved books can be collected within the reservation period.
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-submit">Submit Request</button>
+      <button type="reset" class="btn btn-reset">Reset</button>
+    </div>
+
+  </form>
+</div>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+
+</body>
+</html>

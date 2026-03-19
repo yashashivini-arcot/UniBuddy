@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Admin Dashboard</title>
+
+  <!-- Mobile responsiveness -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #12100E;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 40px;
+      border-bottom: 1px solid #2E241B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .user-info {
+      font-size: 14px;
+      color: #B7A99A;
+    }
+
+    /* Main container */
+    .container {
+      padding: 40px;
+    }
+
+    .welcome {
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: #E8DCCB;
+    }
+
+    .sub-text {
+      font-size: 15px;
+      color: #9A8C7E;
+      margin-bottom: 36px;
+      max-width: 680px;
+      line-height: 1.6;
+    }
+
+    /* Cards layout */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #221F1C, #1B1815);
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.6);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 40px rgba(0,0,0,0.75);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #C19A6B;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #B7A99A;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    footer span {
+      color: #C19A6B;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      header {
+        padding: 16px 20px;
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .container {
+        padding: 24px;
+      }
+
+      .welcome {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">UniBuddy</div>
+    <div class="user-info">Logged in as Admin</div>
+  </header>
+
+  <!-- Main content -->
+  <div class="container">
+    <div class="welcome">Welcome back 🤎</div>
+    <div class="sub-text">
+      Oversee requests, manage equipments, and keep campus operations running smoothly.
+    </div>
+
+    <div class="cards">
+      <div class="card" onclick="location.href='{{ url_for('admin_venue_requests') }}'">
+        <h3>Venue Requests</h3>
+        <p>
+          Review and approve booking requests for seminar halls, auditoriums, and labs.
+        </p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('admin_equipment_requests') }}'">
+        <h3>Equipment Requests</h3>
+        <p>
+          Manage equipment and material requests submitted by students and coordinators.
+        </p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('admin_library_requests') }}'">
+        <h3>Library Requests</h3>
+        <p>
+          Approve book borrowings and reservations across all departments.
+        </p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('admin_manage_venues') }}'">
+        <h3>Manage Venues</h3>
+        <p>
+          Add, update, or remove seminar halls, auditoriums, and laboratory spaces.
+        </p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('admin_manage_equipment') }}'">
+        <h3>Manage Equipments</h3>
+        <p>
+          Maintain inventory of electronic equipment and lab consumables.
+        </p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('admin_misc') }}'">
+        <h3>Miscellaneous</h3>
+        <p>
+          Access system settings, reports, and future administrative tools.
+        </p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('admin_appointments') }}'">
+        <h3>Wellness Appointments</h3>
+        <p>
+          View and manage student requests for confidential therapist sessions.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    2026 <span>UniBuddy</span> • Your Campus Resource Companion
+  </footer>
+
+</body>
+</html>

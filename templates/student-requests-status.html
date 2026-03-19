@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | My Requests Status</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #29231c;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #523f2e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+    
+    .back-btn {
+      color: #B7A99A;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: #E8DCCB; }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: linear-gradient(180deg, #24201C, #1C1916);
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: #C19A6B;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      color: #B7A99A;
+      margin-bottom: 30px;
+    }
+    
+    h2 {
+      font-size: 18px;
+      color: #D6C7B6;
+      border-bottom: 1px solid #3A2E24;
+      padding-bottom: 8px;
+      margin-top: 30px;
+    }
+
+    .request {
+      background: #1F1C19;
+      border: 1px solid #3A2E24;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .request div {
+      font-size: 13px;
+      color: #D6C7B6;
+    }
+
+    .status {
+      font-weight: 600;
+      text-align: right;
+    }
+    
+    .status.pending { color: #E8DCCB; }
+    .status.approved { color: #4CAF50; }
+    .status.rejected { color: #F44336; }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+      padding-bottom: 20px;
+    }
+
+    footer span { color: #C19A6B; }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 28px;
+      }
+      .request {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .status { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+  {% if current_user.role == 'Student' %}
+  <a href="{{ url_for('misc_student') }}" class="back-btn">&larr; Back to Misc</a>
+  {% else %}
+  <a href="{{ url_for('coordinator_dashboard') }}" class="back-btn">&larr; Back to Dashboard</a>
+  {% endif %}
+</header>
+
+<div class="container">
+  <h1>My Requests Status</h1>
+  <div class="sub-text">
+    Track the real-time approval status of your venue, equipment, and library requests.
+  </div>
+
+  <h2>Venue Bookings</h2>
+  {% if venue_requests %}
+    {% for req in venue_requests %}
+    <div class="request">
+      <div><strong>Event:</strong> {{ req.event_name }}</div>
+      <div><strong>Venue:</strong> {{ req.venue }}</div>
+      <div class="status {{ req.status.lower() }}">
+        {{ req.status }}
+        {% if req.status == 'Rejected' and req.rejection_reason %}
+        <div style="font-size: 11px; color: #F44336; margin-top: 4px; font-weight: normal;">Reason: {{ req.rejection_reason }}</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="sub-text" style="margin-bottom: 0;">No venue bookings found.</div>
+  {% endif %}
+
+  <h2>Equipment Requests</h2>
+  {% if equipment_requests %}
+    {% for req in equipment_requests %}
+    <div class="request">
+      <div><strong>Equipment:</strong> {{ req.equipment_type }} (x{{ req.quantity }})</div>
+      <div><strong>Date:</strong> {{ req.required_date.strftime('%d %b %Y') if req.required_date else 'N/A' }}</div>
+      <div class="status {{ req.status.lower() }}">
+        {{ req.status }}
+        {% if req.status == 'Rejected' and req.rejection_reason %}
+        <div style="font-size: 11px; color: #F44336; margin-top: 4px; font-weight: normal;">Reason: {{ req.rejection_reason }}</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="sub-text" style="margin-bottom: 0;">No equipment requests found.</div>
+  {% endif %}
+
+  {% if current_user.role == 'Student' %}
+  <h2>Library Requests</h2>
+  {% if library_requests %}
+    {% for req in library_requests %}
+    <div class="request">
+      <div><strong>Book:</strong> {{ req.book_title }}</div>
+      <div><strong>Date:</strong> {{ req.borrow_date.strftime('%d %b %Y') if req.borrow_date else 'N/A' }}</div>
+      <div class="status {{ req.status.lower() }}">{{ req.status }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="sub-text" style="margin-bottom: 0;">No library requests found.</div>
+  {% endif %}
+
+  <h2>Wellness Appointments</h2>
+  {% if appointments %}
+    {% for appt in appointments %}
+    <div class="request">
+      <div><strong>Date:</strong> {{ appt.preferred_date.strftime('%d %b %Y') if appt.preferred_date else 'N/A' }}</div>
+      <div><strong>Time:</strong> {{ appt.preferred_time.strftime('%H:%M') if appt.preferred_time else 'N/A' }}</div>
+      <div class="status {{ appt.status.lower() }}">{{ appt.status }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="sub-text" style="margin-bottom: 0;">No appointments found.</div>
+  {% endif %}
+  {% endif %}
+
+</div>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Event Reports (Admin)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #29231c;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #523f2e;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: linear-gradient(180deg, #24201C, #1C1916);
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: #C19A6B;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      color: #B7A99A;
+      margin-bottom: 30px;
+    }
+
+    .btn-link {
+      background: #3A2E24;
+      color: #E8DCCB;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      padding: 8px 16px;
+      margin-top: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      transition: background 0.3s;
+    }
+
+    .btn-link:hover {
+      background: #6F4E37;
+    }
+
+    /* Report Cards */
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .report-card {
+      background: #1F1C19;
+      border: 1px solid #3A2E24;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    
+    .report-card h3 {
+      margin: 0 0 10px 0;
+      color: #C19A6B;
+    }
+    
+    .report-card p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #D6C7B6;
+    }
+    
+    .report-card strong {
+      color: #E8DCCB;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+      padding-bottom: 20px;
+    }
+
+    footer span { color: #C19A6B; }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Event Reports Overview</h1>
+  <div class="sub-text">
+    Browse through all post-event reports and drives submitted by coordinators.
+  </div>
+  
+  <div class="report-list">
+    {% if reports %}
+        {% for report in reports %}
+        <div class="report-card">
+            <h3>{{ report.event_name }}</h3>
+            <p><strong>Venue:</strong> {{ report.venue }}</p>
+            <p><strong>Date:</strong> {{ report.event_date.strftime('%d %B %Y') if report.event_date else 'N/A' }}</p>
+            <p><strong>Organizer:</strong> {{ report.organizer }}</p>
+            <p><strong>Submitted on:</strong> {{ report.created_at.strftime('%d %b %Y, %H:%M') }}</p>
+            <a href="{{ report.drive_link }}" target="_blank" class="btn-link">View Report</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="color:#8E7F72; font-size:14px;">No event reports have been submitted yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+<footer>
+  <a href="{{ url_for('admin_misc') }}" style="color:#C19A6B;text-decoration:none;display:inline-block;margin-bottom:10px;">Back to Miscellaneous</a><br>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Library Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #12100E;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    header {
+      padding: 20px 40px;
+      border-bottom: 1px solid #2E241B;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .container {
+      padding: 40px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      font-size: 15px;
+      color: #9A8C7E;
+      margin-bottom: 30px;
+      max-width: 720px;
+      line-height: 1.6;
+    }
+
+    /* Guidelines */
+    .guidelines {
+      background: #1B1815;
+      border: 1px solid #3A2E24;
+      border-radius: 16px;
+      padding: 24px;
+      color: #B7A99A;
+      line-height: 1.7;
+      font-size: 14px;
+      margin-bottom: 45px;
+    }
+
+    .guidelines h2 {
+      color: #C19A6B;
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    /* Search */
+    .search-bar {
+      margin-bottom: 40px;
+      max-width: 400px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #181512;
+      border: 1px solid #2E241B;
+      border-radius: 10px;
+      color: #E8DCCB;
+      outline: none;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 55px;
+    }
+
+    .section h2 {
+      color: #C19A6B;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #221F1C, #1B1815);
+      border: 1px solid #3A2E24;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.6);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 40px rgba(0,0,0,0.75);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 17px;
+      color: #E8DCCB;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #B7A99A;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .action-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #6F4E37;
+      color: #E8DCCB;
+      border-radius: 8px;
+      font-size: 13px;
+      text-decoration: none;
+      transition: background-color 0.25s ease;
+    }
+
+    .action-btn:hover {
+      background: #C19A6B;
+      color: #12100E;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    footer span {
+      color: #C19A6B;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 24px;
+      }
+
+      header {
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <div class="page-title">Library Overview</div>
+  <div class="page-sub">
+    Discover books across departments, reserve in advance, and manage your library access with ease.
+  </div>
+
+  <!-- Rules FIRST -->
+  <div class="guidelines">
+    <h2>Library Rules & Guidelines</h2>
+    • Students must carry their ID and borrower's card for borrowing.<br>
+    • Books must be returned on or before the due date.<br>
+    • Late returns may attract fines as per policy.<br>
+    • Reserved books must be collected within the given time.<br>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search by book title, author, or department">
+  </div>
+
+  <!-- Departments -->
+  <div class="section">
+    <h2>Departments</h2>
+    <div class="cards">
+      <div class="card"><h3>Engineering</h3><p>All engineering branches, textbooks, and lab manuals.</p></div>
+      <div class="card"><h3>Management</h3><p>Business, finance, marketing, and HR resources.</p></div>
+      <div class="card"><h3>Pharmacy</h3><p>Pharmaceutical sciences and research books.</p></div>
+      <div class="card"><h3>Medicine</h3><p>Clinical, theoretical, and reference medical books.</p></div>
+      <div class="card"><h3>Agriculture</h3><p>Agricultural sciences and applied farming studies.</p></div>
+      <div class="card"><h3>Law</h3><p>Legal studies, acts, case laws, and references.</p></div>
+    </div>
+  </div>
+
+  <!-- Borrow / Reserve -->
+  <div class="section">
+    <h2>Borrow & Reserve</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Borrow a Book</h3>
+        <p>Borrow available books using your student ID.</p>
+        <a href="{{ url_for('submit_library_request') }}" class="action-btn">Borrow</a>
+      </div>
+      <div class="card">
+        <h3>Reserve in Advance</h3>
+        <p>Reserve books ahead of time for future use.</p>
+        <a href="{{ url_for('submit_library_request') }}" class="action-btn">Reserve</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Arrivals -->
+  <div class="section">
+    <h2>New Arrivals & Popular Books</h2>
+    <div class="cards">
+      <div class="card"><h3>Data Structures & Algorithms</h3><p>Popular engineering reference book.</p></div>
+      <div class="card"><h3>Pharmacology Essentials</h3><p>Recently added pharmacy textbook.</p></div>
+      <div class="card"><h3>Principles of Management</h3><p>Frequently borrowed management book.</p></div>
+    </div>
+  </div>
+
+  <!-- Digital -->
+  <div class="section">
+    <h2>Digital Resources</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>E-Books & Journals</h3>
+        <p>Online academic resources and digital references.</p>
+        <span style="color:#9A8C7E;">Coming Soon</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

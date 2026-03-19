@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UniBuddy | FAQs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #29231c;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #E8DCCB;
+}
+
+/* Header */
+header {
+  padding: 18px 40px;
+  border-bottom: 1px solid #523f2e;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: 600;
+  color: #C19A6B;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: linear-gradient(180deg, #24201C, #1C1916);
+  padding: 40px;
+  border-radius: 18px;
+  border: 1px solid #3A2E24;
+}
+
+h1 {
+  color: #C19A6B;
+  margin-top: 0;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* FAQs */
+.faq-item {
+  background: #1F1C19;
+  border: 1px solid #3A2E24;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.faq-item h3 {
+  color: #C19A6B;
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.faq-item p {
+  color: #D6C7B6;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.faq-item strong {
+  color: #E8DCCB;
+}
+
+/* Back Button */
+.back-btn {
+  display: block;
+  width: max-content;
+  margin: 40px auto 0;
+  padding: 12px 24px;
+  background: transparent;
+  color: #C19A6B;
+  text-decoration: none;
+  border: 1px solid #C19A6B;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+  background: rgba(193, 154, 107, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+  margin-top: 40px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #8E7F72;
+}
+
+footer span { color: #C19A6B; }
+
+@media (max-width: 768px) {
+  .container {
+    margin: 20px;
+    padding: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Frequently Asked Questions</h1>
+
+  <div class="faq-item">
+    <h3>1. How can I book a venue for an event?</h3>
+    <p>Students can book a venue through the <strong>Venue Booking section</strong> by selecting the venue, date, time, and event purpose. The request will be reviewed by the coordinator before approval.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>2. Can I modify or cancel my booking request?</h3>
+    <p>Yes. You can <strong>modify or cancel the request</strong> before it is approved by the coordinator through the dashboard.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>3. How early should I book a venue?</h3>
+    <p>It is recommended to <strong>book venues at least 24 hours before the event</strong> to ensure availability and approval.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>4. How can I request equipment for my event?</h3>
+    <p>While booking a venue, you can also <strong>request required equipment</strong> such as microphones, projectors, or speakers in the equipment section.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>5. What happens if equipment is damaged during use?</h3>
+    <p>Any damage to equipment must be <strong>reported immediately to the coordinator</strong>. Users may be held responsible for negligence.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>6. Who approves venue and equipment requests?</h3>
+    <p>All booking and equipment requests are <strong>reviewed and approved by the designated coordinator or administrator</strong>.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>7. Can students access laboratories through the system?</h3>
+    <p>Yes, labs can be booked for <strong>academic activities or workshops</strong>, but usage must follow the supervision rules set by the department.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>8. What should I do if my booking request is rejected?</h3>
+    <p>If a request is rejected, you can <strong>check the reason provided and submit a new request with corrected details</strong>.</p>
+  </div>
+
+  <a href="{{ url_for('misc_student') }}" class="back-btn">&larr; Back to Miscellaneous</a>
+</div>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

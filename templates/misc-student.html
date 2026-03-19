@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UniBuddy | Student Misc</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #29231c;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #E8DCCB;
+}
+
+/* Header */
+header {
+  padding: 18px 40px;
+  border-bottom: 1px solid #523f2e;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: 600;
+  color: #C19A6B;
+}
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  background: linear-gradient(180deg, #24201C, #1C1916);
+  padding: 36px;
+  border-radius: 18px;
+  border: 1px solid #3A2E24;
+}
+
+h1 {
+  color: #C19A6B;
+  margin-bottom: 6px;
+}
+
+.sub {
+  font-size: 14px;
+  color: #B7A99A;
+  margin-bottom: 30px;
+}
+
+/* Cards grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1F1C19;
+  border: 1px solid #3A2E24;
+  border-radius: 16px;
+  padding: 22px;
+  transition: transform 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #C19A6B;
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #C19A6B;
+}
+
+.card p {
+  font-size: 13px;
+  color: #D6C7B6;
+  line-height: 1.5;
+}
+
+/* Footer */
+footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 12px;
+  color: #8E7F72;
+}
+
+footer span { color: #C19A6B; }
+
+@media (max-width: 768px) {
+  .container {
+    margin: 20px;
+    padding: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Miscellaneous</h1>
+  <div class="sub">
+    Helpful information, guidelines, and support for students using UniBuddy.
+  </div>
+
+  <div class="grid">
+
+    <div class="card" onclick="location.href='{{ url_for('booking_guidelines') }}'">
+      <h3>Booking Guidelines</h3>
+      <p>
+        View rules and policies related to venue booking, resource usage,
+        and library borrowing.
+      </p>
+    </div>
+
+    <div class="card" onclick="location.href='{{ url_for('placeholder_feature', feature_id='announcements') }}'">
+      <h3>Important Announcements</h3>
+      <p>
+        Stay updated with university notices, event-related instructions,
+        and booking restrictions.
+      </p>
+    </div>
+
+    <div class="card" onclick="location.href='{{ url_for('placeholder_feature', feature_id='support') }}'">
+      <h3>Support & Help</h3>
+      <p>
+        Get help if you face issues with bookings, permissions,
+        or availability of resources.
+      </p>
+    </div>
+
+    <div class="card" onclick="location.href='{{ url_for('student_faqs') }}'">
+      <h3>FAQs</h3>
+      <p>
+        Frequently asked questions regarding event planning,
+        resource borrowing, and library usage.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

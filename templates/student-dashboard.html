@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Student Dashboard</title>
+
+  <!-- Mobile responsiveness -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #12100E;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 40px;
+      border-bottom: 1px solid #2E241B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .user-info {
+      font-size: 14px;
+      color: #B7A99A;
+    }
+
+    /* Main container */
+    .container {
+      padding: 40px;
+    }
+
+    .welcome {
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: #E8DCCB;
+    }
+
+    .sub-text {
+      font-size: 15px;
+      color: #9A8C7E;
+      margin-bottom: 36px;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    /* Cards layout */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #221F1C, #1B1815);
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.6);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 40px rgba(0,0,0,0.75);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #C19A6B;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #B7A99A;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    footer span {
+      color: #C19A6B;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      header {
+        padding: 16px 20px;
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      .container {
+        padding: 24px;
+      }
+
+      .welcome {
+        font-size: 20px;
+      }
+    }
+
+    /* Wellness Widget */
+    .wellness-widget {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      height: 50px;
+      padding: 0 20px;
+      background-color: #C19A6B;
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      cursor: pointer;
+      z-index: 1000;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+      text-decoration: none;
+      color: #12100E;
+      font-weight: 600;
+    }
+
+    .wellness-widget:hover {
+      transform: translateY(-4px);
+      background-color: #dcb382;
+    }
+
+    .wellness-icon {
+      font-size: 22px;
+    }
+
+    /* Calendar Bot Icon */
+    .calendar-bot {
+      position: fixed;
+      bottom: 95px; /* Above wellness widget */
+      right: 35px;
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #C19A6B, #8E6D45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+      cursor: pointer;
+      z-index: 1001;
+      transition: all 0.3s ease;
+      border: 2px solid #3A2E24;
+    }
+
+    .calendar-bot:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.6);
+      background: linear-gradient(135deg, #dcb382, #C19A6B);
+    }
+
+    .calendar-bot-icon {
+      font-size: 24px;
+    }
+
+    /* Calendar Modal Overlay */
+    .calendar-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .calendar-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .calendar-modal {
+      background: #1B1815;
+      width: 90%;
+      max-width: 450px;
+      border-radius: 20px;
+      border: 1px solid #3A2E24;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .calendar-overlay.active .calendar-modal {
+      transform: translateY(0);
+    }
+
+    .close-calendar {
+      position: absolute;
+      top: 20px; right: 20px;
+      font-size: 24px;
+      color: #8E7F72;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .close-calendar:hover { color: #C19A6B; }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .cal-title { color: #C19A6B; font-weight: 600; font-size: 18px; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .cal-day-name { font-size: 12px; color: #8E7F72; font-weight: 600; padding-bottom: 10px; }
+    
+    .cal-date {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      position: relative;
+    }
+    .cal-date:hover { background: #3A2E24; }
+    .cal-date.booked {
+      border-color: #C19A6B;
+      color: #C19A6B;
+      font-weight: 600;
+    }
+    .cal-date.booked::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      width: 4px; height: 4px;
+      background: #C19A6B;
+      border-radius: 50%;
+    }
+    .cal-date.today { background: #6F4E37; color: #E8DCCB; }
+
+    .booking-details {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #3A2E24;
+      min-height: 80px;
+    }
+
+    .details-title { font-size: 13px; color: #8E7F72; margin-bottom: 10px; }
+    .booking-item {
+      font-size: 14px;
+      color: #E8DCCB;
+      padding: 8px 12px;
+      background: #24201C;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      border-left: 3px solid #C19A6B;
+    }
+    .no-bookings { font-size: 14px; color: #6e645a; font-style: italic; }
+
+    /* Exit Button in Calendar */
+    .cal-exit-container {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cal-exit-btn {
+      background: transparent;
+      border: 1px solid #C19A6B;
+      color: #C19A6B;
+      padding: 10px 30px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .cal-exit-btn:hover {
+      background: #C19A6B;
+      color: #12100E;
+    }
+
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">UniBuddy</div>
+    <div style="display: flex; gap: 20px; align-items: center;">
+      <div class="user-info">Logged in as Student</div>
+      <a href="{{ url_for('logout') }}" style="color: #C19A6B; text-decoration: none; font-size: 14px; border: 1px solid #C19A6B; padding: 5px 15px; border-radius: 6px; transition: all 0.2s;">Log Out</a>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <div class="container">
+    <div class="welcome">Welcome back 🤎</div>
+    <div class="sub-text">
+      Where planning meets possibility across your campus.
+    </div>
+
+    <div class="cards">
+      <div class="card" onclick="location.href='{{ url_for('venue_overview') }}';">
+        <h3>Venue Booking</h3>
+        <p>
+          Reserve seminar halls, auditoriums, or labs for club activities and campus events.
+        </p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('equipment_overview') }}';">
+        <h3>Equipment Booking</h3>
+        <p>
+          Request speakers, microphones, chairs, or lab equipment with ease.
+        </p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('library_overview') }}';">
+        <h3>Library Borrowing</h3>
+        <p>
+          Explore books across departments, reserve in advance, and manage your borrowings.
+        </p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('student_requests_status') }}';">
+        <h3>My Requests Status</h3>
+        <p>
+          Track the approval status of your venue, resource, and library requests
+          in one place.
+        </p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('misc_student') }}';">
+        <h3>Miscellaneous</h3>
+        <p>
+          Access additional campus services and discover upcoming features in one place.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    2026 <span>UniBuddy</span> • Your Campus Resource Companion
+  </footer>
+
+  <!-- Wellness Widget -->
+  <a href="{{ url_for('therapist_appointment') }}" class="wellness-widget">
+    <span class="wellness-icon">🫂</span> Book Wellness Appointment
+  </a>
+
+  <!-- Calendar Bot Icon -->
+  <div class="calendar-bot" onclick="toggleCalendar()">
+    <span class="calendar-bot-icon">📅</span>
+  </div>
+
+  <!-- Calendar Overlay -->
+  <div id="calendarOverlay" class="calendar-overlay" onclick="closeCalendarOutside(event)">
+    <div class="calendar-modal">
+      <span class="close-calendar" onclick="toggleCalendar()">&times;</span>
+      
+      <div class="cal-header" style="margin-top: 10px;">
+        <button onclick="changeMonth(-1)" style="background:none; border:none; color:#C19A6B; cursor:pointer; font-size:24px; padding: 0 10px;">&lsaquo;</button>
+        <div id="calendarMonth" class="cal-title" style="flex:1; text-align:center;">March 2026</div>
+        <button onclick="changeMonth(1)" style="background:none; border:none; color:#C19A6B; cursor:pointer; font-size:24px; padding: 0 10px;">&rsaquo;</button>
+      </div>
+
+      <div class="cal-grid" id="calendarGrid">
+        <div class="cal-day-name">S</div><div class="cal-day-name">M</div><div class="cal-day-name">T</div>
+        <div class="cal-day-name">W</div><div class="cal-day-name">T</div><div class="cal-day-name">F</div><div class="cal-day-name">S</div>
+        <!-- Days injected here -->
+      </div>
+
+      <div class="booking-details">
+        <div id="selectedDateText" class="details-title">Select a date to see bookings</div>
+        <div id="bookingsList">
+          <!-- Bookings injected here -->
+        </div>
+      </div>
+
+      <!-- Exit Button -->
+      <div class="cal-exit-container">
+        <a href="{{ url_for('student_dashboard') }}" class="cal-exit-btn">Exit</a>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="{{ url_for('static', filename='js/student_calendar.js') }}"></script>
+</body>
+</html>

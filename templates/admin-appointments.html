@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UniBuddy | Wellness Appointments</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #29231c;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #E8DCCB;
+}
+
+header {
+  padding: 18px 40px;
+  border-bottom: 1px solid #523f2e;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: 600;
+  color: #C19A6B;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  background: linear-gradient(180deg, #24201C, #1C1916);
+  padding: 36px;
+  border-radius: 18px;
+  border: 1px solid #3A2E24;
+}
+
+h1 { color: #C19A6B; margin-bottom: 6px; }
+.sub { font-size: 14px; color: #B7A99A; margin-bottom: 24px; }
+
+/* Table Rules */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #3A2E24;
+  font-size: 14px;
+}
+
+th {
+  color: #C19A6B;
+  background: #1F1C19;
+  font-weight: 500;
+}
+
+td {
+  color: #D6C7B6;
+}
+
+tr:hover td {
+  background: #24201C;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-pending { background: #5C4634; color: #E8DCCB; }
+.status-approved { background: #3c543c; color: #a1c8a1; }
+.status-rejected { background: #5a3232; color: #d69898; }
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 12px;
+  color: #8E7F72;
+  padding-bottom: 20px;
+}
+footer span { color: #C19A6B; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #8E7F72;
+  font-size: 15px;
+}
+
+/* Buttons */
+.btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  border: none;
+  cursor: pointer;
+  margin-right: 4px;
+}
+.approve { background: #6F4E37; color: #E8DCCB; }
+.approve:hover { background: #c19a6b; color: #12100e; }
+.reject { background: #2A241E; color: #B7A99A; }
+.reject:hover { background: #3A2E24; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Wellness Appointments</h1>
+  <div class="sub">View and manage student requests for confidential therapist sessions.</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Student Name</th>
+        <th>Email</th>
+        <th>Preferred Date</th>
+        <th>Preferred Time</th>
+        <th>Mode</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in appointments %}
+      <tr>
+        <td>{{ appt.id }}</td>
+        <td>{{ appt.name }}</td>
+        <td>{{ appt.email }}</td>
+        <td>{{ appt.preferred_date }}</td>
+        <td>{{ appt.preferred_time }}</td>
+        <td>{{ appt.mode }}</td>
+        <td>{{ appt.reason }}</td>
+        <td><span class="status-badge status-{{ appt.status | lower }}">{{ appt.status }}</span></td>
+        <td>
+          <form method="POST" action="{{ url_for('admin_update_request', req_type='appointment', req_id=appt.id, action='Approve') }}" style="display:inline;">
+            <button type="submit" class="btn approve">Approve</button>
+          </form>
+          <form method="POST" action="{{ url_for('admin_update_request', req_type='appointment', req_id=appt.id, action='Reject') }}" style="display:inline;">
+            <button type="submit" class="btn reject">Reject</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="8">
+          <div class="empty-state">No appointments found.</div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<footer>
+  <a href="{{ url_for('admin_dashboard') }}" style="color:#C19A6B;text-decoration:none;margin-bottom:10px;display:inline-block">Back to Dashboard</a><br>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

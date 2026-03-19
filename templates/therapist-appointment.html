@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Therapist Appointment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #29231c; /* dark base */
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    /* Header */
+    header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #523f2e;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    /* Form Container */
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: linear-gradient(180deg, #24201C, #1C1916);
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 24px;
+      color: #C19A6B;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      color: #B7A99A;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #D6C7B6;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #3A2E24;
+      background: #181512;
+      font-size: 14px;
+      color: #E8DCCB;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #8E7F72;
+    }
+
+    /* Date and Time Picker Alignment and Color */
+    input[type="date"],
+    input[type="time"] {
+      padding-right: 16px;
+      color-scheme: dark;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E8DCCB'%3E%3Cpath d='M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z'/%3E%3C/svg%3E");
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E8DCCB'%3E%3Cpath d='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'/%3E%3C/svg%3E");
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator:hover,
+    input[type="time"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #C19A6B;
+      box-shadow: 0 0 0 2px rgba(193, 154, 107, 0.2);
+      background: #1C1916;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* Confidential Message */
+    .confidential {
+      background: #1F1C19;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #3A2E24;
+      font-size: 13px;
+      color: #CFC2B3;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Buttons */
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .btn-submit {
+      background: #6F4E37;
+      color: #E8DCCB;
+    }
+
+    .btn-submit:hover {
+      background: #C19A6B;
+      color: #12100E;
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+      padding-bottom: 20px;
+    }
+
+    footer span {
+      color: #C19A6B;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 28px;
+        width:calc(100% - 40px);
+      }
+      .row {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Therapist Appointment</h1>
+  <div class="sub-text">
+    Request a wellness session.
+  </div>
+
+  <form method="POST" action="{{ url_for('therapist_appointment') }}">
+    
+    <div class="form-group">
+      <label>Student Name</label>
+      <input type="text" name="name" placeholder="Enter full name" value="{{ current_user.name }}" required>
+    </div>
+
+    <div class="form-group">
+      <label>Student ID (Username)</label>
+      <input type="text" name="student_id" placeholder="Enter student ID" value="{{ current_user.username }}" required>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter your email" required>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Preferred Date</label>
+        <input type="date" name="date" required>
+      </div>
+
+      <div class="form-group">
+        <label>Preferred Time</label>
+        <input type="time" name="time" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Mode</label>
+      <select name="mode" required>
+        <option value="">Select mode</option>
+        <option value="In-person">In-person</option>
+        <option value="Online">Online</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Reason for Visit (optional)</label>
+      <textarea name="reason" placeholder="Briefly describe what you'd like to discuss..."></textarea>
+    </div>
+
+    <div class="confidential">
+      All sessions are completely confidential and handled with care. 🤎
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-submit">Request Appointment</button>
+    </div>
+
+  </form>
+</div>
+
+<footer>
+  <a href="{{ url_for('student_dashboard') }}" style="color:#C19A6B;text-decoration:none;margin-bottom:10px;display:inline-block">Back to Dashboard</a><br>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

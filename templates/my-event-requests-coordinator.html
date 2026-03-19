@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | My Event Requests</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #29231c;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #523f2e;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: linear-gradient(180deg, #24201C, #1C1916);
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: #C19A6B;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      color: #B7A99A;
+      margin-bottom: 30px;
+    }
+
+    .request {
+      background: #1F1C19;
+      border: 1px solid #3A2E24;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 2fr 2fr 2fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .request div {
+      font-size: 13px;
+      color: #D6C7B6;
+    }
+
+    .status {
+      font-weight: 600;
+      color: #C19A6B;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    footer span { color: #C19A6B; }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 28px;
+      }
+      .request {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>My Event Requests</h1>
+  <div class="sub-text">
+    Track the status of your venue, resource, and library requests.
+  </div>
+
+  <div class="request">
+    <div><strong>Event:</strong> AI Workshop</div>
+    <div><strong>Venue:</strong> Seminar Hall – H Block</div>
+    <div><strong>Date:</strong> 22 Oct</div>
+    <div class="status">Pending</div>
+  </div>
+
+  <div class="request">
+    <div><strong>Resource:</strong> Projector (2)</div>
+    <div><strong>Department:</strong> CSE</div>
+    <div><strong>Date:</strong> 22 Oct</div>
+    <div class="status">Approved</div>
+  </div>
+
+</div>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

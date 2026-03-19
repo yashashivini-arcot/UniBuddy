@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Your Campus Companion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #12100E;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 40px;
+      border-bottom: 1px solid #2E241B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: rgba(18, 16, 14, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .nav-btn {
+      padding: 10px 24px;
+      background: #C19A6B;
+      color: #12100E;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+      background: #dcb382;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 40px 60px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #E8DCCB 0%, #C19A6B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #9A8C7E;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .developer-credit {
+      font-weight: 500;
+      color: #8E7F72;
+      margin-top: 40px;
+    }
+
+    .developer-credit h3 {
+      font-size: 18px;
+      /* Approx font-size 4 in old school terms, but modern sizing */
+      margin: 5px 0;
+    }
+
+    /* Cards Layout */
+    .container {
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 24px;
+      color: #C19A6B;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #221F1C, #1B1815);
+      padding: 32px;
+      border-radius: 20px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: #C19A6B;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-icon {
+      font-size: 32px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 20px;
+      color: #C19A6B;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #B7A99A;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 100px;
+      padding: 40px;
+      text-align: center;
+      border-top: 1px solid #2E241B;
+      font-size: 14px;
+      color: #8E7F72;
+    }
+
+    footer span {
+      color: #C19A6B;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      header {
+        padding: 15px 20px;
+      }
+
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">UniBuddy</div>
+    <div style="display: flex; gap: 15px; align-items: center;">
+      {% if current_user.is_authenticated %}
+        {% if current_user.role == 'Student' %}
+        <a href="{{ url_for('student_dashboard') }}" class="nav-btn">Go to Dashboard</a>
+        {% elif current_user.role == 'Coordinator' %}
+        <a href="{{ url_for('coordinator_dashboard') }}" class="nav-btn">Go to Dashboard</a>
+        {% else %}
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-btn">Go to Dashboard</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}" class="nav-btn" style="background:transparent; border:1px solid #C19A6B; color:#C19A6B;">Log Out</a>
+      {% else %}
+      <a href="{{ url_for('login') }}" class="nav-btn">Login / Get Started</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Your Campus, <br>Simplified.</h1>
+    <p>
+      UniBuddy is the central hub for Anurag University students and coordinators to manage resources,
+      schedule venues, and track requests seamlessly.
+    </p>
+
+    <div class="developer-credit">
+      <h6>Developed by [Arcot Yashashivini]</h6>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <div class="container">
+    <div class="section-title">Our Services</div>
+
+    {% if current_user.is_authenticated %}
+    {% set target_url = url_for('student_dashboard') if current_user.role == 'Student' else
+    (url_for('coordinator_dashboard') if current_user.role == 'Coordinator' else url_for('admin_dashboard')) %}
+    {% else %}
+    {% set target_url = url_for('login') %}
+    {% endif %}
+
+    <div class="cards">
+      <div class="card" onclick="location.href='{{ target_url }}'">
+        <div class="card-icon">🏢</div>
+        <h3>Venue Booking</h3>
+        <p>Reserve auditoriums, seminar halls, and labs for your campus events.</p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ target_url }}'">
+        <div class="card-icon">🎤</div>
+        <h3>Equipment Request</h3>
+        <p>Request micro-phones, speakers, and other event resources effortlessly.</p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ target_url }}'">
+        <div class="card-icon">📚</div>
+        <h3>Library Borrowing</h3>
+        <p>Browse the collection and reserve books in advance for your studies.</p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ target_url }}'">
+        <div class="card-icon">🫂</div>
+        <h3>Wellness Hub</h3>
+        <p>Prioritize your mental well-being with professional counseling sessions.</p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ target_url }}'">
+        <div class="card-icon">📊</div>
+        <h3>Request Tracker</h3>
+        <p>Monitor the real-time status of all your submitted resource requests.</p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ target_url }}'">
+        <div class="card-icon">✨</div>
+        <h3>Miscellaneous</h3>
+        <p>Access additional features and stay updated with campus announcements.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 <span>UniBuddy</span> • Empowering Campus Communities
+  </footer>
+
+</body>
+
+</html>

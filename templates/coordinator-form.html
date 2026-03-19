@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Venue Booking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #29231c; /* dark base */
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    /* Header */
+    header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #523f2e;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    /* Form Container */
+    .container {
+      max-width: 780px;
+      margin: 40px auto;
+      background: linear-gradient(180deg, #24201C, #1C1916);
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 24px;
+      color: #C19A6B;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      color: #B7A99A;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #D6C7B6;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #3A2E24;
+      background: #181512;
+      font-size: 14px;
+      color: #E8DCCB;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #8E7F72;
+    }
+
+    /* Date and Time Picker Alignment and Color */
+    input[type="date"],
+    input[type="time"] {
+      padding-right: 16px;
+      color-scheme: dark;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E8DCCB'%3E%3Cpath d='M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z'/%3E%3C/svg%3E");
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E8DCCB'%3E%3Cpath d='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'/%3E%3C/svg%3E");
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator:hover,
+    input[type="time"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #C19A6B;
+      box-shadow: 0 0 0 2px rgba(193, 154, 107, 0.2);
+      background: #1C1916;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* Two-column layout */
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* Declaration */
+    .declaration {
+      background: #1F1C19;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #3A2E24;
+      font-size: 13px;
+      color: #CFC2B3;
+    }
+
+    .declaration input {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    /* Buttons */
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .btn-submit {
+      background: #6F4E37;
+      color: #E8DCCB;
+    }
+
+    .btn-submit:hover {
+      background: #C19A6B;
+      color: #12100E;
+      transform: translateY(-1px);
+    }
+
+    .btn-reset {
+      background: #2A241E;
+      color: #B7A99A;
+    }
+
+    .btn-reset:hover {
+      background: #3A2E24;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    footer span {
+      color: #C19A6B;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 28px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 16px 20px;
+      }
+    }
+
+    /* Select2 Dark Theme Overrides */
+    .select2-container--default .select2-selection--single {
+      background-color: #181512 !important;
+      border: 1px solid #3A2E24 !important;
+      border-radius: 10px !important;
+      height: 44px !important;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+      color: #E8DCCB !important;
+      line-height: 42px !important;
+      padding-left: 14px !important;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+      height: 42px !important;
+    }
+    .select2-dropdown {
+      background-color: #1C1916 !important;
+      border: 1px solid #3A2E24 !important;
+    }
+    .select2-search--dropdown .select2-search__field {
+      background-color: #181512 !important;
+      color: #E8DCCB !important;
+      border: 1px solid #3A2E24 !important;
+      border-radius: 6px !important;
+    }
+    .select2-results__option {
+      color: #D6C7B6 !important;
+    }
+    .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+      background-color: #6F4E37 !important;
+      color: #E8DCCB !important;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+      color: #8E7F72 !important;
+    }
+
+    #customVenueContainer {
+      display: none;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Venue Booking Request</h1>
+  <div class="sub-text">
+    Request a venue for your event. All submissions are reviewed before approval.
+  </div>
+
+  <form method="POST" action="{{ url_for('submit_venue_request') }}">
+
+    <div class="form-group">
+      <label>Event Name (Title)</label>
+      <input type="text" name="event_name" placeholder="Enter event title" required>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Event Type</label>
+        <select name="event_type" required>
+          <option value="">Select type</option>
+          <option>Academic</option>
+          <option>Technical</option>
+          <option>Cultural</option>
+          <option>Workshop / Seminar</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Organizing Club / Department</label>
+        <input type="text" name="organizing_body" placeholder="Club or department name" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Venue Category</label>
+        <select name="venue_category" required>
+          <option value="">Select category</option>
+          <option>Seminar Hall</option>
+          <option>Auditorium</option>
+          <option>Laboratory</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Venue Name</label>
+        <select name="venue_name" id="venueSelect" required>
+          <option value="">Select venue</option>
+          {% for venue in venues %}
+          <option value="{{ venue.name }}">{{ venue.name }} ({{ venue.category }})</option>
+          {% endfor %}
+          <option value="Other">Other (Specify)</option>
+        </select>
+        <div id="customVenueContainer">
+          <input type="text" name="other_venue" id="otherVenueInput" placeholder="Enter custom venue name">
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Event Date</label>
+        <input type="date" name="event_date" required>
+      </div>
+
+      <div class="form-group">
+        <label>Start Time</label>
+        <input type="time" name="start_time" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>End Time</label>
+        <input type="time" name="end_time" required>
+      </div>
+
+      <div class="form-group">
+        <label>Department</label>
+        <input type="text" name="department" placeholder="Your department" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Event Description & Requirements</label>
+      <textarea name="requirements" placeholder="Projector, sound system, seating arrangement, etc."></textarea>
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn btn-submit">Submit Request</button>
+      <button type="reset" class="btn btn-reset">Reset</button>
+    </div>
+
+  </form>
+</div>
+
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+  $(document).ready(function() {
+    $('#venueSelect').select2({
+      placeholder: "Select venue",
+      allowClear: true
+    }).on('change', function() {
+      const selectedVal = $(this).val();
+      const customContainer = document.getElementById('customVenueContainer');
+      const customInput = document.getElementById('otherVenueInput');
+      
+      if (selectedVal === 'Other') {
+        customContainer.style.display = 'block';
+        customInput.setAttribute('required', 'required');
+      } else {
+        customContainer.style.display = 'none';
+        customInput.removeAttribute('required');
+        customInput.value = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>

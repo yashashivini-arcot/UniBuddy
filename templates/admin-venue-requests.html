@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Admin Venue Requests</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #29231c;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #523f2e;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: linear-gradient(180deg, #24201C, #1C1916);
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: #C19A6B;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      color: #B7A99A;
+      margin-bottom: 30px;
+    }
+
+    /* Request cards */
+    .request {
+      background: #1F1C19;
+      border: 1px solid #3A2E24;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 2fr 2fr 2fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .request div {
+      font-size: 13px;
+      color: #D6C7B6;
+    }
+
+    .status {
+      color: #E8DCCB;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .approve {
+      background: #6F4E37;
+      color: #E8DCCB;
+    }
+
+    .approve:hover {
+      background: #C19A6B;
+      color: #12100E;
+    }
+
+    .reject {
+      background: #2A241E;
+      color: #B7A99A;
+    }
+
+    .reject:hover {
+      background: #3A2E24;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    footer span { color: #C19A6B; }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 28px;
+      }
+
+      .request {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Venue Booking Requests</h1>
+  <div class="sub-text">
+    Review and manage venue booking requests submitted by students and coordinators.
+  </div>
+
+  <!-- Dynamic Requests -->
+  {% if requests %}
+    {% for req in requests %}
+    <div class="request">
+      <div>
+        <strong>Event:</strong> {{ req.event_name }}<br>
+        <span style="font-size: 11px; color: #B7A99A;">By: {{ req.requester.name if req.requester else 'Unknown' }} ({{ req.requester.role if req.requester else 'Unknown' }})</span>
+      </div>
+      <div><strong>Venue:</strong> {{ req.venue }}</div>
+      <div><strong>Date:</strong> {{ req.event_date.strftime('%d %b') if req.event_date else 'N/A' }}, {{ req.start_time.strftime('%H:%M') if req.start_time else '' }}</div>
+      <div class="status" style="color: {% if req.status == 'Approved' %}#4CAF50{% elif req.status == 'Rejected' %}#F44336{% else %}#E8DCCB{% endif %};">
+        {{ req.status }}
+      </div>
+      <div class="actions">
+        <form method="POST" action="{{ url_for('admin_update_request', req_type='venue', req_id=req.id, action='Approve') }}" style="display:inline;">
+          <button type="submit" class="btn approve">Approve</button>
+        </form>
+        <button type="button" class="btn reject" onclick="toggleRejectForm({{ req.id }})">Reject</button>
+      </div>
+    </div>
+    <div id="reject-form-{{ req.id }}" style="display: none; background: #1F1C19; border: 1px solid #3A2E24; border-radius: 14px; padding: 18px; margin-bottom: 16px; margin-top: -10px;">
+      <form method="POST" action="{{ url_for('admin_update_request', req_type='venue', req_id=req.id, action='Reject') }}">
+        <label for="rejection_reason_{{ req.id }}" style="display: block; font-size: 13px; color: #B7A99A; margin-bottom: 8px;">Rejection Reason:</label>
+        <input type="text" id="rejection_reason_{{ req.id }}" name="rejection_reason" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #3A2E24; background: #181512; color: #E8DCCB; margin-bottom: 12px;" placeholder="e.g., Venue unavailable">
+        <button type="submit" class="btn reject">Confirm Reject</button>
+        <button type="button" class="btn" style="background: transparent; color: #B7A99A; border: 1px solid #3A2E24;" onclick="toggleRejectForm({{ req.id }})">Cancel</button>
+      </form>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="sub-text" style="color: #B7A99A; margin-top: 20px;">No venue requests have been submitted yet.</div>
+  {% endif %}
+
+</div>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+<script>
+function toggleRejectForm(id) {
+  var form = document.getElementById('reject-form-' + id);
+  if (form.style.display === 'none') {
+    form.style.display = 'block';
+  } else {
+    form.style.display = 'none';
+  }
+}
+</script>
+
+</body>
+</html>

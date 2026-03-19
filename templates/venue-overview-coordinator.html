@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Venue Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #12100E;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 40px;
+      border-bottom: 1px solid #2E241B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    /* Container */
+    .container {
+      padding: 40px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      font-size: 15px;
+      color: #9A8C7E;
+      margin-bottom: 40px;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 50px;
+    }
+
+    .section h2 {
+      color: #C19A6B;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #221F1C, #1B1815);
+      border: 1px solid #3A2E24;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.6);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 40px rgba(0,0,0,0.75);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid #2E241B;
+      background: #181512;
+      color: #8E7F72;
+      font-size: 13px;
+      line-height: 140px;
+      text-align: center;
+    }
+
+    .img-placeholder {
+      height: 140px;
+      background: #181512;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8E7F72;
+      font-size: 13px;
+      border-bottom: 1px solid #2E241B;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #E8DCCB;
+    }
+
+    .card-content p {
+      font-size: 13px;
+      color: #B7A99A;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .book-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #6F4E37;
+      color: #E8DCCB;
+      border-radius: 8px;
+      font-size: 13px;
+      text-decoration: none;
+      transition: background-color 0.25s ease;
+    }
+
+    .book-btn:hover {
+      background: #C19A6B;
+      color: #12100E;
+    }
+
+    /* Footer */
+    footer {
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    footer span {
+      color: #C19A6B;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .container {
+        padding: 24px;
+      }
+
+      header {
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">UniBuddy</div>
+  </header>
+
+  <div class="container">
+    <div class="page-title">Venue Overview</div>
+    <div class="page-sub">
+      Explore available seminar halls, auditoriums, and laboratories across the campus before making a booking.
+    </div>
+
+    <!-- Seminar Halls -->
+    <div class="section">
+      <h2>Seminar Halls</h2>
+      <div class="cards">
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/a_block_seminar_halls.jpg') }}" alt="A Block Seminar Hall">
+          <div class="card-content">
+            <h3>A Block Seminar Hall</h3>
+            <p>Seminar hall located in A Block.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/b_block_seminar_halls.jpg') }}" alt="B Block Seminar Hall">
+          <div class="card-content">
+            <h3>B Block Seminar Hall</h3>
+            <p>Well-equipped seminar hall in B Block.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/c_block_seminar_halls.jpg') }}" alt="C Block Seminar Hall">
+          <div class="card-content">
+            <h3>C Block Seminar Hall</h3>
+            <p>Suitable for academic talks and sessions.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/d_block_seminar_hall.jpg') }}" alt="D Block Seminar Hall">
+          <div class="card-content">
+            <h3>D Block Seminar Hall</h3>
+            <p>Commonly used for departmental meetings.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/h_block_seminar_hall.jpg') }}" alt="H Block Seminar Halls">
+          <div class="card-content">
+            <h3>H Block Seminar Halls</h3>
+            <p>Each floor (9 floors) has a dedicated seminar hall.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/g_block_placement_cells_g1_and_g2.jpg') }}" alt="G Block – Placement Cells (G1 & G2)">
+          <div class="card-content">
+            <h3>G Block – Placement Cells (G1 & G2)</h3>
+            <p>Placement seminar halls used for training and interviews.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auditoriums -->
+    <div class="section">
+      <h2>Auditoriums</h2>
+      <div class="cards">
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/manas_auditorium_d_block.jpg') }}" alt="Manas Auditorium (D Block)">
+          <div class="card-content">
+            <h3>Manas Auditorium (D Block)</h3>
+            <p>Medium-sized auditorium for academic events.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/aarumbh_auditorium.jpg') }}" alt="Aarumbh Auditorium (B Block)">
+          <div class="card-content">
+            <h3>Aarumbh Auditorium (B Block)</h3>
+            <p>Popular for cultural and departmental programs.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/tedx_auditorium_e_block.jpg') }}" alt="TEDx Auditorium (E Block)">
+          <div class="card-content">
+            <h3>TEDx Auditorium (E Block)</h3>
+            <p>Designed for talks, conferences, and TEDx events.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/a_block_lawn_open_auditorium.jpg') }}" alt="A Block Lawn (Open Auditorium)">
+          <div class="card-content">
+            <h3>A Block Lawn (Open Auditorium)</h3>
+            <p>Open-air space ideal for cultural activities.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/apj_abdul_kalam_auditorium.jpg') }}" alt="APJ Abdul Kalam Auditorium">
+          <div class="card-content">
+            <h3>APJ Abdul Kalam Auditorium</h3>
+            <p>Main auditorium for large-scale university events.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Labs -->
+    <div class="section">
+      <h2>Laboratories</h2>
+      <div class="cards">
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/a_block_computer_labs.jpg') }}" alt="A Block – Computer Labs">
+          <div class="card-content">
+            <h3>A Block – Computer Labs</h3>
+            <p>Two computer labs on each floor (G+4).</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/b_block_pharmacy_labs.jpg') }}" alt="B Block – Pharmacy Labs">
+          <div class="card-content">
+            <h3>B Block – Pharmacy Labs</h3>
+            <p>Pharmacy-related laboratories (G+4 floors).</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/c_block_civil_engineering_labs.jpg') }}" alt="C Block – Civil Engineering Labs">
+          <div class="card-content">
+            <h3>C Block – Civil Engineering Labs</h3>
+            <p>Specialized labs for civil engineering (G+2).</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/d_block_first_year_labs.jpg') }}" alt="D Block – First Year Labs">
+          <div class="card-content">
+            <h3>D Block – First Year Labs</h3>
+            <p>English communication, chemistry, physics & computer labs.</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/e_block_electrical_and_electronics_labs.jpg') }}" alt="E Block – Electrical & Electronics Labs">
+          <div class="card-content">
+            <h3>E Block – Electrical & Electronics Labs</h3>
+            <p>Electrical, electronics, and computer labs (G+7).</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/venues/h_block_engineering_and_management_labs.jpg') }}" alt="H Block – Engineering & Management Labs">
+          <div class="card-content">
+            <h3>H Block – Engineering & Management Labs</h3>
+            <p>Two computer labs on each floor (G+9).</p>
+            <a href="{{ url_for('coordinator_events') }}" class="book-btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    2026 <span>UniBuddy</span> • Your Campus Resource Companion
+  </footer>
+
+</body>
+</html>

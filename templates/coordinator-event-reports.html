@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Event Reports</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #29231c;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #523f2e;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: linear-gradient(180deg, #24201C, #1C1916);
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
+
+    h1, h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: #C19A6B;
+    }
+    
+    h2 {
+      font-size: 20px;
+      margin-top: 30px;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      color: #B7A99A;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #D6C7B6;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #3A2E24;
+      background: #181512;
+      font-size: 14px;
+      color: #E8DCCB;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input::placeholder, textarea::placeholder { color: #8E7F72; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #C19A6B;
+      box-shadow: 0 0 0 2px rgba(193, 154, 107, 0.2);
+      background: #1C1916;
+    }
+
+    /* Date and Time Picker Alignment and Color */
+    input[type="date"],
+    input[type="time"] {
+      padding-right: 16px;
+      color-scheme: dark;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E8DCCB'%3E%3Cpath d='M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5z'/%3E%3C/svg%3E");
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .btn-submit {
+      background: #6F4E37;
+      color: #E8DCCB;
+    }
+
+    .btn-submit:hover {
+      background: #C19A6B;
+      color: #12100E;
+      transform: translateY(-1px);
+    }
+    
+    .btn-link {
+      background: #3A2E24;
+      color: #E8DCCB;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      padding: 8px 16px;
+      margin-top: 10px;
+    }
+
+    .btn-link:hover {
+      background: #6F4E37;
+    }
+
+    /* Report Cards */
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .report-card {
+      background: #1F1C19;
+      border: 1px solid #3A2E24;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    
+    .report-card h3 {
+      margin: 0 0 10px 0;
+      color: #C19A6B;
+    }
+    
+    .report-card p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #D6C7B6;
+    }
+    
+    .report-card strong {
+      color: #E8DCCB;
+    }
+
+    .flash-messages {
+      margin-bottom: 20px;
+    }
+    
+    .flash-success {
+      background: rgba(193, 154, 107, 0.2);
+      border: 1px solid #C19A6B;
+      color: #E8DCCB;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+      padding-bottom: 20px;
+    }
+
+    footer span { color: #C19A6B; }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 28px;
+      }
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Submit Event Report</h1>
+  <div class="sub-text">
+    Fill out the event details and provide a Google Drive link containing report files and photos.
+  </div>
+  
+  <div class="flash-messages">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash-success">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <form method="POST" action="{{ url_for('coordinator_event_reports') }}">
+    
+    <div class="form-group">
+      <label>Event Name</label>
+      <input type="text" name="event_name" placeholder="Name of the completed event" required>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Venue</label>
+        <input type="text" name="venue" placeholder="Event Location" required>
+      </div>
+
+      <div class="form-group">
+        <label>Event Date</label>
+        <input type="date" name="event_date" required>
+      </div>
+    </div>
+    
+    <div class="form-group">
+        <label>Organizer / Club Name</label>
+        <input type="text" name="organizer" placeholder="E.g., Coding Club, CSE Department" required>
+    </div>
+
+    <div class="form-group">
+      <label>Google Drive Link</label>
+      <input type="url" name="drive_link" placeholder="Paste link to Google Drive folder" required>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-submit">Submit Report</button>
+    </div>
+
+  </form>
+  
+  <hr style="border:0; border-top:1px solid #3A2E24; margin:40px 0;">
+  
+  <h2>Submitted Reports</h2>
+  
+  <div class="report-list">
+    {% if reports %}
+        {% for report in reports %}
+        <div class="report-card">
+            <h3>{{ report.event_name }}</h3>
+            <p><strong>Venue:</strong> {{ report.venue }}</p>
+            <p><strong>Date:</strong> {{ report.event_date.strftime('%d %B %Y') if report.event_date else 'N/A' }}</p>
+            <p><strong>Organizer:</strong> {{ report.organizer }}</p>
+            <a href="{{ report.drive_link }}" target="_blank" class="btn btn-link">View Report</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="color:#8E7F72; font-size:14px;">No event reports submitted yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+<footer>
+  <a href="{{ url_for('coordinator_misc') }}" style="color:#C19A6B;text-decoration:none;display:inline-block;margin-bottom:10px;">Back to Miscellaneous</a><br>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

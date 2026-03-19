@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Equipment Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #12100E;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 40px;
+      border-bottom: 1px solid #2E241B;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    /* Container */
+    .container {
+      padding: 40px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      font-size: 15px;
+      color: #9A8C7E;
+      margin-bottom: 40px;
+      max-width: 720px;
+      line-height: 1.6;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 50px;
+    }
+
+    .section h2 {
+      color: #C19A6B;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #221F1C, #1B1815);
+      border: 1px solid #3A2E24;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.6);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 40px rgba(0,0,0,0.75);
+    }
+
+        .card-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid #2E241B;
+      background: #181512;
+      color: #8E7F72;
+      font-size: 13px;
+      line-height: 140px;
+      text-align: center;
+    }
+
+    .img-placeholder {
+      height: 140px;
+      background: #181512;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8E7F72;
+      font-size: 13px;
+      border-bottom: 1px solid #2E241B;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #E8DCCB;
+    }
+
+    .card-content p {
+      font-size: 13px;
+      color: #B7A99A;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .request-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #6F4E37;
+      color: #E8DCCB;
+      border-radius: 8px;
+      font-size: 13px;
+      text-decoration: none;
+      transition: background-color 0.25s ease;
+    }
+
+    .request-btn:hover {
+      background: #C19A6B;
+      color: #12100E;
+    }
+
+    /* Footer */
+    footer {
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    footer span {
+      color: #C19A6B;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .container {
+        padding: 24px;
+      }
+
+      header {
+        padding: 16px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">UniBuddy</div>
+  </header>
+
+  <div class="container">
+    <div class="page-title">Equipment Overview</div>
+    <div class="page-sub">
+      Browse electronic equipment and general laboratory resources available across the campus before placing a request.
+    </div>
+
+    <!-- Electronic Resources -->
+    <div class="section">
+      <h2>Electronic Resources</h2>
+      <div class="cards">
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/equipment/microphone.jpg') }}" alt="Microphones">
+          <div class="card-content">
+            <h3>Microphones</h3>
+            <p>Handheld and wireless microphones for events and seminars.</p>
+            <a href="{{ url_for('submit_equipment_request') }}" class="request-btn">Request</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/equipment/speakers.jpg') }}" alt="Speakers & Sound Systems">
+          <div class="card-content">
+            <h3>Speakers & Sound Systems</h3>
+            <p>Portable speakers and sound systems for indoor and outdoor use.</p>
+            <a href="{{ url_for('submit_equipment_request') }}" class="request-btn">Request</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/equipment/projector.jpg') }}" alt="Projectors">
+          <div class="card-content">
+            <h3>Projectors</h3>
+            <p>High-resolution projectors for presentations and workshops.</p>
+            <a href="{{ url_for('submit_equipment_request') }}" class="request-btn">Request</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/equipment/electronic_lab_equipment.jpg') }}" alt="Electronic Lab Equipment">
+          <div class="card-content">
+            <h3>Electronic Lab Equipment</h3>
+            <p>Equipment from EEE, ECE, and technical laboratories.</p>
+            <a href="{{ url_for('submit_equipment_request') }}" class="request-btn">Request</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- General / Lab Resources -->
+    <div class="section">
+      <h2>General & Laboratory Resources</h2>
+      <div class="cards">
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/equipment/test_tubes.jpg') }}" alt="Test Tubes">
+          <div class="card-content">
+            <h3>Test Tubes</h3>
+            <p>Glass test tubes available from chemistry laboratories.</p>
+            <a href="{{ url_for('submit_equipment_request') }}" class="request-btn">Request</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/equipment/beakers_flasks.jpg') }}" alt="Beakers & Flasks">
+          <div class="card-content">
+            <h3>Beakers & Flasks</h3>
+            <p>Standard lab glassware for academic and experimental use.</p>
+            <a href="{{ url_for('submit_equipment_request') }}" class="request-btn">Request</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/equipment/measuring_cylinders.jpg') }}" alt="Measuring Cylinders">
+          <div class="card-content">
+            <h3>Measuring Cylinders</h3>
+            <p>Accurate measuring instruments for laboratory experiments.</p>
+            <a href="{{ url_for('submit_equipment_request') }}" class="request-btn">Request</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="{{ url_for('static', filename='images/equipment/general_lab_tools.jpg') }}" alt="General Lab Tools">
+          <div class="card-content">
+            <h3>General Lab Tools</h3>
+            <p>Basic tools and accessories used in physics and chemistry labs.</p>
+            <a href="{{ url_for('submit_equipment_request') }}" class="request-btn">Request</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    2026 <span>UniBuddy</span> • Your Campus Resource Companion
+  </footer>
+
+</body>
+</html>

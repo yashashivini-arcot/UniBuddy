@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy - Login</title>
+  
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #12100E, #1A1714);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+    @media (max-width: 768px) {
+  header {
+    padding: 16px 20px;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .container {
+    padding: 24px;
+  }
+
+  .welcome {
+    font-size: 18px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+    .login-card {
+      background-color: #1F1C19;
+      width: 380px;
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      border: 1px solid #3A2E24;
+    }
+
+    .login-card h1 {
+      margin: 0;
+      text-align: center;
+      font-size: 22px;
+      color: #C19A6B;
+      letter-spacing: 0.5px;
+    }
+
+    .login-card p {
+      text-align: center;
+      font-size: 13px;
+      color: #B7A99A;
+      margin-top: 6px;
+      margin-bottom: 28px;
+    }
+
+    label {
+      font-size: 13px;
+      color: #CFC2B3;
+    }
+
+       input, select {
+      width: 100%;
+      padding: 11px;
+      margin-top: 6px;
+      margin-bottom: 18px;
+      background-color: #12100E;
+      border: 1px solid #3A2E24;
+      border-radius: 8px;
+      color: #E8DCCB;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input::placeholder {
+      color: #8E7F72;
+    }
+
+    input:hover , select:hover
+    {
+        border-color: #5C4634;
+    }
+    input:focus, select:focus {
+      border-color: #C19A6B;
+      box-shadow: 0 0 0 2px rgba(193, 154, 107, 0.2);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #6F4E37;
+      border: none;
+      border-radius: 10px;
+      color: #E8DCCB;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .login-btn:hover {
+      background-color: #C19A6B;
+      color: #12100E;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(193, 154, 107, 0.3);
+    }
+
+    .footer-text {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    .footer-text span {
+      color: #C19A6B;
+    }
+    .brand{
+        font-size: 26px;
+        font-weight:700;
+        letter-spacing: 0.8px; 
+        color: #C19A6B;
+        
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+    <h1 class = "brand">UniBuddy</h1>
+    <p>Your Campus Resource Companion</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div style="color: #ff6b6b; text-align: center; font-size: 13px; margin-bottom: 12px; background: rgba(255,107,107,0.1); padding: 8px; border-radius: 6px;">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Enter your username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+      <label for="role">Role</label>
+      <select id="role" name="role" required>
+        <option value="">Select role</option>
+        <option value="Student">Student</option>
+        <option value="Coordinator">Coordinator</option>
+        <option value="Admin">Admin</option>
+      </select>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="footer-text">
+      2026 <span>UniBuddy</span>
+    </div>
+  </div>
+<!-- Flask backend handles authentication -->
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

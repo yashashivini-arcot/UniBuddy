@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UniBuddy | Manage Venues</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #29231c;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #E8DCCB;
+}
+
+header {
+  padding: 18px 40px;
+  border-bottom: 1px solid #523f2e;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: 600;
+  color: #C19A6B;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 40px auto;
+  background: linear-gradient(180deg, #24201C, #1C1916);
+  padding: 36px;
+  border-radius: 18px;
+  border: 1px solid #3A2E24;
+}
+
+h1 { color: #C19A6B; margin-bottom: 6px; }
+.sub { font-size: 14px; color: #B7A99A; margin-bottom: 24px; }
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+select {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #181512;
+  border: 1px solid #3A2E24;
+  color: #E8DCCB;
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 3fr 1.5fr;
+  gap: 28px;
+}
+
+/* Calendar */
+.calendar-box {
+  background: #1F1C19;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #3A2E24;
+}
+
+.month {
+  text-align: center;
+  color: #C19A6B;
+  margin-bottom: 14px;
+}
+
+.weekdays, .calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.weekdays div {
+  text-align: center;
+  font-size: 12px;
+  color: #B7A99A;
+}
+
+.day {
+  min-height: 90px;
+  background: #181512;
+  border-radius: 10px;
+  padding: 6px;
+  font-size: 11px;
+  border: 1px solid #3A2E24;
+  position: relative;
+}
+
+.day span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.event-dot {
+  width: 6px;
+  height: 6px;
+  background: #C19A6B;
+  border-radius: 50%;
+  margin-top: 6px;
+}
+
+.conflict {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 12px;
+  color: #E6B17E;
+}
+
+/* Events */
+.events {
+  background: #1F1C19;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #3A2E24;
+}
+
+.events h3 { color: #C19A6B; margin-top: 0; }
+
+.event {
+  padding: 10px 0;
+  border-bottom: 1px solid #3A2E24;
+  font-size: 13px;
+  color: #D6C7B6;
+}
+
+.event:last-child { border-bottom: none; }
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 12px;
+  color: #8E7F72;
+}
+footer span { color: #C19A6B; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+/* Select2 Dark Theme Overrides */
+.select2-container--default .select2-selection--single {
+  background-color: #181512 !important;
+  border: 1px solid #3A2E24 !important;
+  border-radius: 10px !important;
+  height: 44px !important;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: #E8DCCB !important;
+  line-height: 42px !important;
+  padding-left: 14px !important;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 42px !important;
+}
+.select2-dropdown {
+  background-color: #1C1916 !important;
+  border: 1px solid #3A2E24 !important;
+}
+.select2-search--dropdown .select2-search__field {
+  background-color: #181512 !important;
+  color: #E8DCCB !important;
+  border: 1px solid #3A2E24 !important;
+  border-radius: 6px !important;
+}
+.select2-results__option {
+  color: #D6C7B6 !important;
+}
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+  background-color: #6F4E37 !important;
+  color: #E8DCCB !important;
+}
+.select2-container--default .select2-selection--single .select2-selection__placeholder {
+  color: #8E7F72 !important;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Manage Venues</h1>
+  <div class="sub">View venue schedules and identify booking conflicts easily</div>
+
+  <div class="controls">
+    <select id="venueSelect">
+      {% for venue in venues %}
+      <option value="{{ venue.name }}">{{ venue.name }}</option>
+      {% endfor %}
+      <option value="Other">Other (Custom)</option>
+    </select>
+
+    <select id="monthSelect">
+      <option>January 2026</option>
+      <option>February 2026</option>
+      <option>March 2026</option>
+      <option>April 2026</option>
+      <option>May 2026</option>
+      <option>June 2026</option>
+      <option>July 2026</option>
+      <option>August 2026</option>
+      <option>September 2026</option>
+      <option selected>October 2026</option>
+      <option>November 2026</option>
+      <option>December 2026</option>
+    </select>
+  </div>
+
+  <div class="layout">
+
+    <div class="calendar-box">
+      <div class="month">October 2026</div>
+
+      <div class="weekdays">
+        <div>Sun</div><div>Mon</div><div>Tue</div>
+        <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+
+      <!-- IMPORTANT: EMPTY calendar -->
+      <div class="calendar"></div>
+    </div>
+
+    <div class="events">
+      <h3>Events – Manas Auditorium</h3>
+      <div class="event">No events scheduled for this month.</div>
+    </div>
+
+  </div>
+
+  <hr style="border: 0; border-top: 1px solid #3A2E24; margin: 60px 0 40px;">
+
+  <!-- NEW: Manage All Venues Section -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <h2>Register & Manage All Venues</h2>
+    <button class="btn approve" onclick="openAddModal()" style="font-weight: 500; padding: 10px 20px;">+ Add New Venue</button>
+  </div>
+
+  <div class="calendar-box" style="padding: 0; overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead style="background: #181512; color: #C19A6B; font-size: 14px;">
+        <tr>
+          <th style="padding: 16px 24px; border-bottom: 1px solid #3A2E24;">Venue Name</th>
+          <th style="padding: 16px 24px; border-bottom: 1px solid #3A2E24;">Category</th>
+          <th style="padding: 16px 24px; border-bottom: 1px solid #3A2E24;">Capacity</th>
+          <th style="padding: 16px 24px; border-bottom: 1px solid #3A2E24; text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody style="font-size: 13px;">
+        {% for v in venues %}
+        <tr style="border-bottom: 1px solid #2A241E;">
+          <td style="padding: 16px 24px;">{{ v.name }}</td>
+          <td style="padding: 16px 24px;">{{ v.category }}</td>
+          <td style="padding: 16px 24px;">{{ v.capacity }}</td>
+          <td style="padding: 16px 24px; text-align: right;">
+            <button class="btn reject" onclick="openEditModal({{ v.id }}, '{{ v.name }}', '{{ v.category }}', {{ v.capacity }})" style="margin-right: 8px;">Edit</button>
+            <form method="POST" action="{{ url_for('admin_delete_venue', v_id=v.id) }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this venue?')">
+              <button type="submit" class="btn" style="background: #3d1c1c; color: #ff9999;">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add Modal -->
+<div id="addModal" class="modal" style="display:none; position:fixed; z-index:100; left:0; top:0; width:100%; height:100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center;">
+  <div class="events" style="width: 400px; padding: 30px;">
+    <h3>Add New Venue</h3>
+    <form method="POST" action="{{ url_for('admin_add_venue') }}">
+      <label style="display:block; margin: 15px 0 5px; font-size: 13px; color: #B7A99A;">Venue Name</label>
+      <input type="text" name="name" required style="width:100%; padding: 10px; background:#181512; border:1px solid #3A2E24; color:#E8DCCB; border-radius: 8px;">
+      
+      <label style="display:block; margin: 15px 0 5px; font-size: 13px; color: #B7A99A;">Category</label>
+      <input type="text" name="category" placeholder="e.g. Auditorium" style="width:100%; padding: 10px; background:#181512; border:1px solid #3A2E24; color:#E8DCCB; border-radius: 8px;">
+
+      <label style="display:block; margin: 15px 0 5px; font-size: 13px; color: #B7A99A;">Capacity</label>
+      <input type="number" name="capacity" value="100" min="1" required style="width:100%; padding: 10px; background:#181512; border:1px solid #3A2E24; color:#E8DCCB; border-radius: 8px;">
+      
+      <div style="margin-top: 25px; display: flex; gap: 12px;">
+        <button type="submit" class="btn approve" style="flex:1;">Save Venue</button>
+        <button type="button" class="btn reject" onclick="closeAddModal()" style="flex:1;">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal" style="display:none; position:fixed; z-index:100; left:0; top:0; width:100%; height:100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center;">
+  <div class="events" style="width: 400px; padding: 30px;">
+    <h3>Edit Venue</h3>
+    <form id="editForm" method="POST" action="">
+      <label style="display:block; margin: 15px 0 5px; font-size: 13px; color: #B7A99A;">Venue Name</label>
+      <input type="text" name="name" id="editName" required style="width:100%; padding: 10px; background:#181512; border:1px solid #3A2E24; color:#E8DCCB; border-radius: 8px;">
+      
+      <label style="display:block; margin: 15px 0 5px; font-size: 13px; color: #B7A99A;">Category</label>
+      <input type="text" name="category" id="editCategory" style="width:100%; padding: 10px; background:#181512; border:1px solid #3A2E24; color:#E8DCCB; border-radius: 8px;">
+
+      <label style="display:block; margin: 15px 0 5px; font-size: 13px; color: #B7A99A;">Capacity</label>
+      <input type="number" name="capacity" id="editCapacity" min="1" required style="width:100%; padding: 10px; background:#181512; border:1px solid #3A2E24; color:#E8DCCB; border-radius: 8px;">
+      
+      <div style="margin-top: 25px; display: flex; gap: 12px;">
+        <button type="submit" class="btn approve" style="flex:1;">Update</button>
+        <button type="button" class="btn reject" onclick="closeEditModal()" style="flex:1;">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openAddModal() { document.getElementById('addModal').style.display = 'flex'; }
+function closeAddModal() { document.getElementById('addModal').style.display = 'none'; }
+function openEditModal(id, name, cat, cap) {
+  document.getElementById('editForm').action = "/admin/venue/edit/" + id;
+  document.getElementById('editName').value = name;
+  document.getElementById('editCategory').value = cat;
+  document.getElementById('editCapacity').value = cap;
+  document.getElementById('editModal').style.display = 'flex';
+}
+function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
+</script>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+<script>
+const calendar = document.querySelector(".calendar");
+const monthTitle = document.querySelector(".month");
+const monthSelect = document.getElementById("monthSelect");
+const venueSelect = document.getElementById("venueSelect");
+const eventTitle = document.querySelector(".events h3");
+const eventsContainer = document.querySelector(".events");
+
+const year = 2026;
+const months = [
+  "January","February","March","April","May","June",
+  "July","August","September","October","November","December"
+];
+
+// Backend injects data here
+const backendData = {{ venue_data | tojson | safe }};
+
+function renderEvents(venueName, monthName) {
+  eventTitle.textContent = "Events – " + venueName;
+  
+  // Clear old events except the header
+  const eventDivs = eventsContainer.querySelectorAll('.event');
+  eventDivs.forEach(div => div.remove());
+
+  if (backendData[venueName] && backendData[venueName]['events']) {
+    const monthEvents = backendData[venueName]['events'].filter(e => e.month === monthName);
+    if (monthEvents.length === 0) {
+      const emptyDiv = document.createElement("div");
+      emptyDiv.className = "event";
+      emptyDiv.textContent = "No events scheduled for this month.";
+      eventsContainer.appendChild(emptyDiv);
+    } else {
+      monthEvents.forEach(e => {
+        const div = document.createElement("div");
+        div.className = "event";
+        div.textContent = `${e.date} – ${e.title} (${e.time}) ${e.conflict ? '⚠️' : ''}`;
+        eventsContainer.appendChild(div);
+      });
+    }
+  } else {
+      const emptyDiv = document.createElement("div");
+      emptyDiv.className = "event";
+      emptyDiv.textContent = "No events scheduled for this venue.";
+      eventsContainer.appendChild(emptyDiv);
+  }
+}
+
+function renderCalendar(monthIndex) {
+  calendar.innerHTML = "";
+  const monthName = months[monthIndex];
+  const venueId = venueSelect.value;
+  const venueEvents = backendData[venueId] && backendData[venueId]['calendar'] ? backendData[venueId]['calendar'] : {};
+
+  // Also update the events list whenever we render the calendar
+  renderEvents(venueId, monthName);
+
+  const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+  const firstDay = new Date(year, monthIndex, 1).getDay();
+
+  for (let i = 0; i < firstDay; i++) {
+    calendar.appendChild(document.createElement("div"));
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayBox = document.createElement("div");
+    dayBox.className = "day";
+
+    const num = document.createElement("span");
+    num.textContent = d;
+    dayBox.appendChild(num);
+
+    if (venueEvents[monthName] && venueEvents[monthName][d] !== undefined) {
+      const dot = document.createElement("div");
+      dot.className = "event-dot";
+      dayBox.appendChild(dot);
+
+      if (venueEvents[monthName][d]) {
+        const warn = document.createElement("div");
+        warn.className = "conflict";
+        warn.textContent = "⚠️";
+        dayBox.appendChild(warn);
+      }
+    }
+
+    calendar.appendChild(dayBox);
+  }
+}
+
+// Initial render → October
+renderCalendar(9);
+
+// Month change
+monthSelect.addEventListener("change", () => {
+  const monthName = monthSelect.value.split(" ")[0];
+  const index = months.indexOf(monthName);
+  monthTitle.textContent = monthSelect.value;
+  renderCalendar(index);
+});
+
+// Venue change
+venueSelect.addEventListener("change", () => {
+  const monthName = monthSelect.value.split(" ")[0];
+  const index = months.indexOf(monthName);
+  renderCalendar(index);
+});
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+  $(document).ready(function() {
+    $('#venueSelect').select2({
+      placeholder: "Select venue",
+      allowClear: false
+    }).on('change', function() {
+      // Trigger vanilla JS change event for existing listeners
+      this.dispatchEvent(new Event('change'));
+    });
+  });
+</script>
+</body>
+</html>

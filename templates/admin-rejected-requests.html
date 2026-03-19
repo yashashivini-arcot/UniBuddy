@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Rejected Requests</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #29231c;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #523f2e;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: linear-gradient(180deg, #24201C, #1C1916);
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
+
+    h1, h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: #C19A6B;
+    }
+    
+    h2 {
+      font-size: 20px;
+      margin-top: 30px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #3a2e24;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      color: #B7A99A;
+      margin-bottom: 30px;
+    }
+
+    /* Request cards */
+    .request {
+      background: #1F1C19;
+      border: 1px solid #3A2E24;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 2fr 2fr 2fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .request div {
+      font-size: 13px;
+      color: #D6C7B6;
+    }
+
+    .request strong {
+      color: #C19A6B;
+    }
+
+    .reason-text {
+      font-size: 13px;
+      color: #F44336;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #3A2E24;
+      grid-column: 1 / -1; /* span all columns */
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+      padding-bottom: 20px;
+    }
+
+    footer span { color: #C19A6B; }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 28px;
+      }
+
+      .request {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <a href="{{ url_for('admin_misc') }}" style="color:#C19A6B;text-decoration:none;display:inline-block;margin-bottom:20px;">&larr; Back to Miscellaneous</a>
+  <h1>Rejected Requests</h1>
+  <div class="sub-text">
+    A combined view of all previously rejected requests across the system.
+  </div>
+
+  <h2>Venue Bookings</h2>
+  {% if venue_rejected %}
+    {% for req in venue_rejected %}
+    <div class="request">
+      <div>
+        <strong>Event:</strong> {{ req.event_name }}<br>
+        <span style="font-size: 11px; color: #B7A99A;">By: {{ req.requester.name if req.requester else 'Unknown' }} ({{ req.requester.role if req.requester else 'Unknown' }})</span>
+      </div>
+      <div><strong>Venue:</strong> {{ req.venue }}</div>
+      <div><strong>Date:</strong> {{ req.event_date.strftime('%d %b') if req.event_date else 'N/A' }}, {{ req.start_time.strftime('%H:%M') if req.start_time else '' }}</div>
+      {% if req.rejection_reason %}
+        <div class="reason-text"><strong>Reason for Rejection:</strong> {{ req.rejection_reason }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="sub-text" style="color: #8E7F72;">No rejected venue requests.</div>
+  {% endif %}
+
+  <h2>Equipment Bookings</h2>
+  {% if equipment_rejected %}
+    {% for req in equipment_rejected %}
+    <div class="request">
+      <div>
+        <strong>Equipment:</strong> {{ req.equipment_type }} ({{ req.quantity }})<br>
+        <span style="font-size: 11px; color: #B7A99A;">By: {{ req.requester.name if req.requester else 'Unknown' }} ({{ req.requester.role if req.requester else 'Unknown' }})</span>
+      </div>
+      <div><strong>Purpose:</strong> {{ req.purpose }}</div>
+      <div><strong>Date:</strong> {{ req.required_date.strftime('%d %b') if req.required_date else 'N/A' }}</div>
+      {% if req.rejection_reason %}
+        <div class="reason-text"><strong>Reason for Rejection:</strong> {{ req.rejection_reason }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="sub-text" style="color: #8E7F72;">No rejected equipment requests.</div>
+  {% endif %}
+
+  <h2>Library Requests</h2>
+  {% if library_rejected %}
+    {% for req in library_rejected %}
+    <div class="request">
+      <div>
+        <strong>Book:</strong> {{ req.book_title }}<br>
+        <span style="font-size: 11px; color: #B7A99A;">By: {{ req.requester.name if req.requester else 'Unknown' }} ({{ req.requester.role if req.requester else 'Unknown' }})</span>
+      </div>
+      <div><strong>Author:</strong> {{ req.author }}</div>
+      <div><strong>Borrow Date:</strong> {{ req.borrow_date.strftime('%d %b') if req.borrow_date else 'N/A' }}</div>
+      <!-- Note: Library requests lack persistent generic rejection reasons in initial DB setup, but placeholder just in case -->
+      {% if req.rejection_reason %}
+        <div class="reason-text"><strong>Reason for Rejection:</strong> {{ req.rejection_reason }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="sub-text" style="color: #8E7F72;">No rejected library requests.</div>
+  {% endif %}
+
+  <h2>Therapist Appointments</h2>
+  {% if appointment_rejected %}
+    {% for appt in appointment_rejected %}
+    <div class="request">
+      <div>
+        <strong>Student:</strong> {{ appt.name }}<br>
+        <span style="font-size: 11px; color: #B7A99A;">{{ appt.email }}</span>
+      </div>
+      <div><strong>Reason:</strong> {{ appt.reason }}</div>
+      <div><strong>Preferred:</strong> {{ appt.preferred_date }}, {{ appt.preferred_time }} ({{ appt.mode }})</div>
+      <!-- Note: Appointments lack persistent generic rejection reasons in initial DB setup -->
+      {% if appt.rejection_reason %}
+        <div class="reason-text"><strong>Reason for Rejection:</strong> {{ appt.rejection_reason }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="sub-text" style="color: #8E7F72;">No rejected wellness appointments.</div>
+  {% endif %}
+
+</div>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

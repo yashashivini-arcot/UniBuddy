@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UniBuddy | Admin Booking Rules</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #29231c;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #E8DCCB;
+}
+
+/* Header */
+header {
+  padding: 18px 40px;
+  border-bottom: 1px solid #523f2e;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: 600;
+  color: #C19A6B;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: linear-gradient(180deg, #24201C, #1C1916);
+  padding: 40px;
+  border-radius: 18px;
+  border: 1px solid #3A2E24;
+}
+
+h1 {
+  color: #C19A6B;
+  margin-top: 0;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.intro {
+  text-align: center;
+  color: #B7A99A;
+  margin-bottom: 40px;
+  font-size: 15px;
+}
+
+/* Sections */
+.section {
+  background: #1F1C19;
+  border: 1px solid #3A2E24;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.section h2 {
+  color: #C19A6B;
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 18px;
+  border-bottom: 1px solid #3A2E24;
+  padding-bottom: 10px;
+}
+
+.section ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.section li {
+  color: #D6C7B6;
+  font-size: 14px;
+  margin-bottom: 12px;
+  padding-left: 24px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.section li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: #C19A6B;
+  font-size: 14px;
+}
+
+.section li strong {
+  color: #E8DCCB;
+}
+
+/* Back Button */
+.back-btn {
+  display: block;
+  width: max-content;
+  margin: 30px auto 0;
+  padding: 12px 24px;
+  background: transparent;
+  color: #C19A6B;
+  text-decoration: none;
+  border: 1px solid #C19A6B;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+  background: rgba(193, 154, 107, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+  margin-top: 40px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #8E7F72;
+}
+
+footer span { color: #C19A6B; }
+
+@media (max-width: 768px) {
+  .container {
+    margin: 20px;
+    padding: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Booking Rules (Admin)</h1>
+  <div class="intro">
+    Administrative guidelines and policies for reviewing, approving, monitoring, and managing campus resource requests.
+  </div>
+
+  <div class="section">
+    <h2>Venue Booking Rules</h2>
+    <ul>
+      <li>Review all venue bookings to ensure they <strong>align with university policies</strong> and do not conflict with priority administrative events.</li>
+      <li>Verify the <strong>organizing body's authority</strong> before approving large auditoriums or specialized labs.</li>
+      <li>Check for <strong>schedule conflicts</strong> and ensure sufficient buffer time (at least 30 minutes) between consecutive bookings.</li>
+      <li>Reject requests that lack <strong>clear event purpose or duration</strong>, and provide a clear rejection reason.</li>
+      <li>Monitor the <strong>venue conditions post-event</strong> through coordinator reports to enforce cleanliness and damage policies.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Equipment Usage Rules</h2>
+    <ul>
+      <li>Monitor the <strong>real-time availability</strong> of equipment stock before addressing pending requests to avoid double-booking.</li>
+      <li>Ensure equipment requests correctly <strong>correspond to an approved venue booking</strong> if the equipment is intended for an event.</li>
+      <li>For high-value items like projectors or advanced lab equipment, verify that the requester is a <strong>coordinator or faculty member</strong>.</li>
+      <li>Maintain a physical checklist and verify that <strong>returned equipment matches the checked-out condition</strong>. If damaged, register an incident report.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Library Resource Rules</h2>
+    <ul>
+      <li>Periodically audit the <strong>approved library requests</strong> and ensure that checkout dates align with the student's physical visit.</li>
+      <li>Enforce strict limits on <strong>reference books or rare materials</strong>, rejecting requests for home borrowing and redirecting students to in-library use.</li>
+      <li>Track overdue books actively and issue <strong>timely penalty notifications</strong> or temporary account suspension for repeat offenders.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>General Administrative Guidelines</h2>
+    <ul>
+      <li>Process all pending requests within a <strong>48-hour window</strong> to maintain an efficient workflow for students and coordinators.</li>
+      <li>When rejecting a request, you must <strong>provide a clear and specific reason</strong> using the rejection feedback system so the requester can rectify their form.</li>
+      <li>Regularly review the <strong>Rejected Requests</strong> log to identify recurring issues or clarify instructions for the student body.</li>
+      <li>Use the <strong>Announcement system</strong> proactively to broadcast upcoming maintenance periods or venue closures that might affect booking availability.</li>
+    </ul>
+  </div>
+
+  <a href="{{ url_for('admin_misc') }}" class="back-btn">&larr; Back to Miscellaneous</a>
+</div>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>

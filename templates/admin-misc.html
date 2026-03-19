@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UniBuddy | Admin Miscellaneous</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #29231c;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #E8DCCB;
+    }
+
+    header {
+      padding: 18px 40px;
+      border-bottom: 1px solid #523f2e;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #C19A6B;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      background: linear-gradient(180deg, #24201C, #1C1916);
+      padding: 36px;
+      border-radius: 18px;
+      border: 1px solid #3A2E24;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: #C19A6B;
+    }
+
+    .sub-text {
+      font-size: 14px;
+      color: #B7A99A;
+      margin-bottom: 30px;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #1F1C19;
+      border: 1px solid #3A2E24;
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #C19A6B;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 16px;
+      color: #C19A6B;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #D6C7B6;
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #8E7F72;
+    }
+
+    footer span { color: #C19A6B; }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">UniBuddy</div>
+</header>
+
+<div class="container">
+  <h1>Miscellaneous (Admin)</h1>
+  <div class="sub-text">
+    Manage system-level settings, policies, and additional administrative tools.
+  </div>
+
+  <div class="grid">
+
+    <div class="card" onclick="location.href='{{ url_for('admin_users') }}'">
+      <h3>User Management</h3>
+      <p>
+        View all registered users, manage roles, and control access permissions.
+      </p>
+    </div>
+
+    <div class="card" onclick="location.href='{{ url_for('admin_booking_rules') }}'">
+      <h3>Booking Rules</h3>
+      <p>
+        Define rules such as booking limits, advance booking duration, and restrictions.
+      </p>
+    </div>
+
+    <div class="card" onclick="location.href='{{ url_for('placeholder_feature', feature_id='sys-announcements') }}'">
+      <h3>System Announcements</h3>
+      <p>
+        Publish important notices or updates visible to all users on their dashboards.
+      </p>
+    </div>
+
+    <div class="card" onclick="location.href='{{ url_for('admin_event_reports') }}'">
+      <h3>Event Reports</h3>
+      <p>
+        View post-event reports and drives submitted by coordinators.
+      </p>
+    </div>
+
+    <div class="card" onclick="location.href='{{ url_for('admin_rejected_requests') }}'">
+      <h3>Rejected Requests</h3>
+      <p>
+        Review previously rejected bookings, reservations, and appointments.
+      </p>
+    </div>
+</div>
+
+<footer>
+  2026 <span>UniBuddy</span> • Your Campus Resource Companion
+</footer>
+
+</body>
+</html>
