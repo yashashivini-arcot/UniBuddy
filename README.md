@@ -59,5 +59,5 @@ UniBuddy is a modern, web-based platform designed for **Anurag University** to s
 
 ## 🛡️ License
 
-Built with 🤎 for the students and faculty of Anurag University.
+Built with love for the students and faculty of Anurag University.
 Developed by **Arcot Yashashivini**.
