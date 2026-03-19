@@ -19,6 +19,56 @@ login_manager.login_view = 'login'
 def load_user(user_id):
     return User.query.get(int(user_id))
 
+# Initialize database and seed data (runs on every app startup/import)
+with app.app_context():
+    db.create_all()
+    # Seed an admin user if not exists
+    if not User.query.filter_by(username='admin').first():
+        hashed_pw = generate_password_hash('admin123', method='pbkdf2:sha256')
+        admin = User(username='admin', password=hashed_pw, role='Admin', name='Super Admin', department='System')
+        db.session.add(admin)
+        db.session.commit()
+        
+    # Seed default venues
+    if not Venue.query.first():
+        default_venues = [
+            Venue(name="A Block Seminar Hall", category="Seminar Hall", capacity=150),
+            Venue(name="B Block Seminar Hall", category="Seminar Hall", capacity=150),
+            Venue(name="C Block Seminar Hall", category="Seminar Hall", capacity=150),
+            Venue(name="D Block Seminar Hall", category="Seminar Hall", capacity=150),
+            Venue(name="H Block Seminar Halls", category="Seminar Hall", capacity=150),
+            Venue(name="G Block Placement Cell G1", category="Seminar Hall", capacity=100),
+            Venue(name="G Block Placement Cell G2", category="Seminar Hall", capacity=100),
+            Venue(name="Manas Auditorium (D Block)", category="Auditorium", capacity=500),
+            Venue(name="Aarambh Auditorium (B Block)", category="Auditorium", capacity=300),
+            Venue(name="TEDx Auditorium (E Block)", category="Auditorium", capacity=400),
+            Venue(name="APJ Abdul Kalam Auditorium", category="Auditorium", capacity=600),
+            Venue(name="A Block Lawn (Open Auditorium)", category="Open Space", capacity=1000),
+            Venue(name="A Block Computer Labs", category="Laboratory", capacity=100),
+            Venue(name="B Block Pharmacy Labs", category="Laboratory", capacity=100),
+            Venue(name="C Block Civil Engineering Labs", category="Laboratory", capacity=100),
+            Venue(name="D Block First Year Labs (English Communication, Chemistry, Physics, Computer)", category="Laboratory", capacity=100),
+            Venue(name="E Block Electrical & Electronics Labs", category="Laboratory", capacity=100),
+            Venue(name="H Block Engineering & Management Labs", category="Laboratory", capacity=100)
+        ]
+        db.session.bulk_save_objects(default_venues)
+        db.session.commit()
+        
+    # Seed default equipment
+    if not Equipment.query.first():
+        default_equipments = [
+            Equipment(name="Microphones", total_quantity=5, initial_quantity=5),
+            Equipment(name="Speakers & Sound Systems", total_quantity=4, initial_quantity=4),
+            Equipment(name="Projectors", total_quantity=3, initial_quantity=3),
+            Equipment(name="Electronic Lab Equipment", total_quantity=6, initial_quantity=6),
+            Equipment(name="Test Tubes", total_quantity=100, initial_quantity=100),
+            Equipment(name="Beakers & Flasks", total_quantity=40, initial_quantity=40),
+            Equipment(name="Measuring Cylinders", total_quantity=30, initial_quantity=30),
+            Equipment(name="General Lab Tools", total_quantity=20, initial_quantity=20)
+        ]
+        db.session.bulk_save_objects(default_equipments)
+        db.session.commit()
+
 # --------- Routes ---------
 
 @app.route('/')
@@ -768,53 +818,4 @@ def venue_bookings_api():
 
 # Run initialization
 if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
-        # Seed an admin user if not exists
-        if not User.query.filter_by(username='admin').first():
-            hashed_pw = generate_password_hash('admin123', method='pbkdf2:sha256')
-            admin = User(username='admin', password=hashed_pw, role='Admin', name='Super Admin', department='System')
-            db.session.add(admin)
-            db.session.commit()
-            
-        # Seed default venues
-        if not Venue.query.first():
-            default_venues = [
-                Venue(name="A Block Seminar Hall", category="Seminar Hall", capacity=150),
-                Venue(name="B Block Seminar Hall", category="Seminar Hall", capacity=150),
-                Venue(name="C Block Seminar Hall", category="Seminar Hall", capacity=150),
-                Venue(name="D Block Seminar Hall", category="Seminar Hall", capacity=150),
-                Venue(name="H Block Seminar Halls", category="Seminar Hall", capacity=150),
-                Venue(name="G Block Placement Cell G1", category="Seminar Hall", capacity=100),
-                Venue(name="G Block Placement Cell G2", category="Seminar Hall", capacity=100),
-                Venue(name="Manas Auditorium (D Block)", category="Auditorium", capacity=500),
-                Venue(name="Aarambh Auditorium (B Block)", category="Auditorium", capacity=300),
-                Venue(name="TEDx Auditorium (E Block)", category="Auditorium", capacity=400),
-                Venue(name="APJ Abdul Kalam Auditorium", category="Auditorium", capacity=600),
-                Venue(name="A Block Lawn (Open Auditorium)", category="Open Space", capacity=1000),
-                Venue(name="A Block Computer Labs", category="Laboratory", capacity=100),
-                Venue(name="B Block Pharmacy Labs", category="Laboratory", capacity=100),
-                Venue(name="C Block Civil Engineering Labs", category="Laboratory", capacity=100),
-                Venue(name="D Block First Year Labs (English Communication, Chemistry, Physics, Computer)", category="Laboratory", capacity=100),
-                Venue(name="E Block Electrical & Electronics Labs", category="Laboratory", capacity=100),
-                Venue(name="H Block Engineering & Management Labs", category="Laboratory", capacity=100)
-            ]
-            db.session.bulk_save_objects(default_venues)
-            db.session.commit()
-            
-        # Seed default equipment
-        if not Equipment.query.first():
-            default_equipments = [
-                Equipment(name="Microphones", total_quantity=5, initial_quantity=5),
-                Equipment(name="Speakers & Sound Systems", total_quantity=4, initial_quantity=4),
-                Equipment(name="Projectors", total_quantity=3, initial_quantity=3),
-                Equipment(name="Electronic Lab Equipment", total_quantity=6, initial_quantity=6),
-                Equipment(name="Test Tubes", total_quantity=100, initial_quantity=100),
-                Equipment(name="Beakers & Flasks", total_quantity=40, initial_quantity=40),
-                Equipment(name="Measuring Cylinders", total_quantity=30, initial_quantity=30),
-                Equipment(name="General Lab Tools", total_quantity=20, initial_quantity=20)
-            ]
-            db.session.bulk_save_objects(default_equipments)
-            db.session.commit()
-            
     app.run(debug=True)
